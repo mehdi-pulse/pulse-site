@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulse — Architecte IA pour TPE & PME B2B</title>
+<meta name="description" content="L'IA comme système, pas comme gadget. Pulse conçoit, déploie et maintient vos agents Claude sur-mesure. TPE et PME B2B.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* === DESIGN TOKENS === */
+:root{
+--bg:#0A0A0F;--s1:#111118;--s2:#181822;--s3:#22222E;
+--gold:#C9A84C;--gold2:#D4B95E;--gold3:#E8D48A;
+--gg:rgba(201,168,76,0.15);--gs:rgba(201,168,76,0.06);
+--gl:rgba(14,14,20,0.85);--gl2:rgba(14,14,20,0.9);--gl3:rgba(14,14,20,0.95);
+--w:#F5F0EB;--g1:#908C98;--g2:#5E5A66;--g3:#3A3740;
+--grn:#34D399;
+--b1:rgba(255,255,255,0.05);--b2:rgba(255,255,255,0.08);--b3:rgba(255,255,255,0.12);
+--fh:'Clash Display','Space Grotesk',sans-serif;
+--fb:'Inter',sans-serif;
+--fa:'Instrument Serif',serif;
+--fm:'JetBrains Mono',monospace;
+--fg:'Space Grotesk',sans-serif;
+--mw:1120px;
+--ease:cubic-bezier(0.16,1,0.3,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--w);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* === LAYERS === */
+.noise{position:fixed;inset:0;opacity:0.03;pointer-events:none;z-index:9998;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");filter:contrast(150%) brightness(1000%);mix-blend-mode:multiply}
+#vantaBg{position:fixed;inset:0;z-index:0}
+.hero-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,15,0.15) 0%,rgba(10,10,15,0.0) 15%,rgba(10,10,15,0.0) 42%,rgba(10,10,15,0.5) 62%,rgba(10,10,15,0.78) 78%,rgba(10,10,15,0.85) 92%,rgba(10,10,15,0.88) 100%)}
+.scroll-p{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:10001;width:0%;box-shadow:0 0 12px var(--gg)}
+
+/* === NAV === */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 0;transition:all 0.5s var(--ease)}
+nav.scrolled{background:rgba(10,10,15,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--b1);padding:12px 0}
+.nv{max-width:var(--mw);margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:var(--fh);font-size:24px;font-weight:600;color:var(--w);text-decoration:none;letter-spacing:-0.03em;display:flex;align-items:center;gap:8px}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gg);animation:lp 3s ease-in-out infinite}
+@keyframes lp{0%,100%{box-shadow:0 0 12px var(--gg)}50%{box-shadow:0 0 28px rgba(201,168,76,0.25)}}
+.nv-links{display:flex;gap:28px;align-items:center;list-style:none}
+.nv-link{color:var(--g2);text-decoration:none;font-size:13px;font-weight:500;transition:color 0.3s;font-family:var(--fg);position:relative}
+.nv-link::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s}
+.nv-link:hover{color:var(--w)}.nv-link:hover::after{width:100%}
+.nv-cta{padding:9px 24px;border:1px solid var(--b2);color:var(--w);border-radius:100px;font-family:var(--fg);font-weight:600;font-size:13px;text-decoration:none;transition:all 0.4s;position:relative;overflow:hidden}
+.nv-cta::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold),var(--gold2));opacity:0;transition:opacity 0.4s;border-radius:100px}
+.nv-cta:hover{border-color:var(--gold);color:var(--bg);box-shadow:0 4px 20px var(--gg)}.nv-cta:hover::before{opacity:1}
+.nv-cta span{position:relative;z-index:1}
+
+/* === LAYOUT === */
+.wrap{max-width:var(--mw);margin:0 auto;padding:0 32px;position:relative;z-index:2}
+.sec{padding:120px 0;position:relative;z-index:1}
+.sh{text-align:center;margin-bottom:64px}
+.sl{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border:1px solid rgba(201,168,76,0.12);border-radius:100px;background:rgba(201,168,76,0.04);font-family:var(--fm);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.st{font-family:var(--fh);font-size:clamp(1.8rem,4.5vw,3.2rem);font-weight:600;letter-spacing:-0.03em;line-height:1.05;margin-bottom:14px}
+.ss{font-size:15px;color:var(--g1);max-width:560px;margin:0 auto;line-height:1.7}
+.serif{font-family:var(--fa);font-style:italic;font-weight:400}
+.dv{height:1px;background:linear-gradient(90deg,transparent,var(--b2),transparent);max-width:var(--mw);margin:0 auto}
+
+/* === HERO (PRÉSERVÉ) === */
+.hero{width:100%;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 32px 60px;position:relative;z-index:1;overflow:hidden}
+.hero-label{display:inline-flex;align-items:center;gap:10px;padding:7px 20px;border:1px solid rgba(201,168,76,0.15);border-radius:100px;background:rgba(201,168,76,0.04);backdrop-filter:blur(8px);margin-bottom:36px;opacity:0;transform:translateY(16px)}
+.hero-label-dot{width:6px;height:6px;border-radius:50%;background:var(--grn);box-shadow:0 0 8px rgba(52,211,153,0.4);animation:dp 2s infinite}
+@keyframes dp{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-label-text{font-family:var(--fm);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--g1)}
+.hero h1{font-family:var(--fh);font-size:clamp(2.6rem,6vw,5.4rem);font-weight:600;letter-spacing:-0.045em;line-height:1.02;max-width:920px;margin:0 auto 32px;opacity:0;filter:blur(10px);transform:translateY(20px)}
+.hero h1 br{display:block;content:""}
+.hero h1 em.serif{font-style:italic;font-weight:400;letter-spacing:-0.04em;font-size:1.22em;line-height:0.95;display:inline-block;vertical-align:baseline}
+.hero h1 .accent{background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold));background-size:200% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gs 4s ease infinite}
+@keyframes gs{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero-sub{font-size:17px;line-height:1.8;color:var(--g1);max-width:520px;margin:0 auto 40px;opacity:0;transform:translateY(16px)}
+.hero-sub strong{color:var(--w);font-weight:600}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:52px;opacity:0;transform:translateY(16px)}
+.bp{font-family:var(--fh);font-weight:700;font-size:15px;padding:17px 42px;border-radius:100px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0A0A0F;text-decoration:none;box-shadow:0 6px 36px rgba(201,168,76,0.45),0 0 0 1px rgba(255,255,255,0.1) inset;position:relative;overflow:hidden;display:inline-block;transition:all 0.4s}
+.bp:hover{transform:translateY(-2px);box-shadow:0 10px 44px rgba(201,168,76,0.6)}
+.bp::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,0.25),transparent);transition:left 0.6s}
+.bp:hover::before{left:100%}
+.bp span{position:relative;z-index:1}
+.bs{font-family:var(--fh);font-weight:500;font-size:14px;padding:17px 32px;border-radius:100px;color:var(--g1);text-decoration:none;border:1px solid rgba(255,255,255,0.1);background:transparent;display:inline-block;transition:all 0.4s}
+.bs:hover{color:var(--w);border-color:rgba(201,168,76,0.25);background:rgba(201,168,76,0.04);transform:translateY(-2px)}
+.hero-badges{display:flex;flex-direction:column;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;opacity:0;transform:translateY(16px)}
+.hero-badges-row{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;align-items:center}
+.hb{display:flex;align-items:center;gap:8px;font-family:var(--fm);font-size:12px;color:var(--g2)}
+.hb-i{width:34px;height:34px;border-radius:10px;background:var(--gl2);border:1px solid var(--b1);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--gold);transition:all 0.3s}
+.hb:hover .hb-i{border-color:rgba(201,168,76,0.2);background:var(--gs)}
+.hb-n{font-weight:600;color:var(--w);font-size:13px}
+
+/* Certification badges row */
+.hero-certs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
+.hero-certs-label{font-family:var(--fm);font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--g3);margin-right:6px}
+.cert{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:100px;transition:all 0.3s var(--ease);backdrop-filter:blur(10px)}
+.cert:hover{border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.06);transform:translateY(-1px)}
+.cert-logo{width:22px;height:22px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;padding:3px}
+.cert-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.cert-name{font-family:var(--fg);font-size:12px;font-weight:600;color:var(--w);white-space:nowrap}
+
+/* Floating cards (PRÉSERVÉ) */
+.hf{position:absolute;pointer-events:none;z-index:0}
+.fc{background:linear-gradient(180deg,rgba(20,18,30,0.98),rgba(10,10,15,0.98));backdrop-filter:blur(32px) saturate(140%);-webkit-backdrop-filter:blur(32px) saturate(140%);border:1px solid rgba(201,168,76,0.18);border-radius:18px;padding:20px;box-shadow:0 24px 80px rgba(0,0,0,0.7),0 0 0 1px rgba(255,255,255,0.03) inset,0 1px 0 rgba(255,255,255,0.06) inset;opacity:0}
+.fc::before{content:'';position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.15),transparent)}
+.fc-1{width:230px;top:12%;right:5%}
+.fc-2{width:230px;bottom:14%;left:5%}
+.fc-3{width:230px;top:20%;left:5%}
+.fc-4{width:230px;bottom:20%;right:5%}
+@media(max-width:1400px){.fc-1{right:3%}.fc-2{left:3%}.fc-3{left:3%}.fc-4{right:3%}}
+@media(max-width:1280px){.fc-1,.fc-2,.fc-3,.fc-4{width:200px}}
+@media(max-width:1100px){.hf{display:none}}
+.fc-t{font-family:var(--fg);font-size:11px;font-weight:600;color:var(--w);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.fc-bg{font-family:var(--fm);font-size:9px;color:var(--grn);background:rgba(52,211,153,0.08);padding:3px 8px;border-radius:4px;border:1px solid rgba(52,211,153,0.12)}
+.fc-bars{display:flex;gap:3px;margin-bottom:8px}
+.fc-b{flex:1;height:4px;border-radius:2px;background:var(--gl3)}.fc-b.on{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.fc-sts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.fc-s{text-align:center}.fc-sn{font-family:var(--fh);font-size:18px;font-weight:600;color:var(--gold)}.fc-sl{font-family:var(--fm);font-size:8px;color:var(--g2);text-transform:uppercase;letter-spacing:0.5px;margin-top:2px}
+.fc-rows{display:flex;flex-direction:column;gap:5px}
+.fc-row{display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:7px;background:var(--gl);border:1px solid var(--b1)}
+.fc-d{width:5px;height:5px;border-radius:50%;background:var(--grn);flex-shrink:0}
+.fc-rt{font-family:var(--fm);font-size:10px;color:var(--g1);flex:1}.fc-rs{font-family:var(--fm);font-size:8px;color:var(--grn)}
+.fc-bn{font-family:var(--fh);font-size:32px;font-weight:600;color:var(--w);line-height:1}
+.fc-bl{font-family:var(--fm);font-size:9px;color:var(--g2);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.fc-bc{font-family:var(--fm);font-size:11px;color:var(--grn);margin-top:4px}
+.fc-nf{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--b1)}.fc-nf:last-child{border:none}
+.fc-ni{width:26px;height:26px;border-radius:7px;background:var(--gl2);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.fc-nt{font-size:11px;color:var(--g1);line-height:1.4}.fc-nt strong{color:var(--w);font-weight:600}
+.fc-nm{font-family:var(--fm);font-size:9px;color:var(--g3);margin-top:1px}
+
+/* === TICKER (PRÉSERVÉ) === */
+.tick{padding:40px 0;overflow:hidden;position:relative}
+.tick::before,.tick::after{content:'';position:absolute;top:0;bottom:0;width:180px;z-index:2;pointer-events:none}
+.tick::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}.tick::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.tick-l{text-align:center;margin-bottom:16px}.tick-l span{font-family:var(--fm);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--g3)}
+.tick-t{display:flex;gap:48px;align-items:center;animation:ts 35s linear infinite;width:max-content}
+@keyframes ts{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tick-i{font-family:var(--fg);font-size:13px;font-weight:500;color:var(--g3);white-space:nowrap;display:flex;align-items:center;gap:10px;flex-shrink:0;transition:color 0.3s}.tick-i:hover{color:var(--g1)}
+.tick-s{width:4px;height:4px;border-radius:50%;background:rgba(201,168,76,0.25)}
+
+/* ============================== */
+/* === NOUVELLES SECTIONS V8 === */
+/* ============================== */
+
+/* 1 · LE MIROIR — stats choc */
+#sec-miroir{background:radial-gradient(ellipse 95% 80% at center,rgba(46,38,66,0.88),rgba(10,10,15,0.82) 70%);padding:120px 0 100px;position:relative;overflow:hidden}
+#sec-miroir::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.15),transparent)}
+#sec-miroir::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--b2),transparent)}
+#sec-miroir .wrap-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(201,168,76,0.09),transparent 60%);pointer-events:none;z-index:0}
+.miroir-title{text-align:center;max-width:820px;margin:0 auto 80px}
+.miroir-title h2{font-family:var(--fh);font-size:clamp(2.2rem,5vw,4rem);font-weight:600;letter-spacing:-0.03em;line-height:1.05;margin-bottom:20px}
+.miroir-title p{font-size:16px;color:var(--g1);line-height:1.7;max-width:560px;margin:0 auto}
+.miroir-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:var(--mw);margin:0 auto;padding:0 32px}
+.miroir-stat{text-align:center;padding:40px 20px;position:relative}
+.miroir-stat-num{font-family:var(--fa);font-style:italic;font-weight:400;font-size:clamp(4rem,7vw,6rem);line-height:1;background:linear-gradient(135deg,var(--gold),var(--gold3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+.miroir-stat-label{font-family:var(--fg);font-size:13px;color:var(--g1);line-height:1.5;max-width:200px;margin:0 auto}
+.miroir-stat + .miroir-stat::before{content:'';position:absolute;top:30%;left:0;width:1px;height:40%;background:linear-gradient(180deg,transparent,var(--b2),transparent)}
+.miroir-sources{text-align:center;margin-top:40px;font-family:var(--fm);font-size:10px;color:var(--g3);letter-spacing:0.1em}
+.miroir-sources::before{content:'◆ ';color:var(--gold);opacity:0.5}
+@media(max-width:900px){.miroir-stats{grid-template-columns:repeat(2,1fr)}.miroir-stat+.miroir-stat::before{display:none}}
+
+/* 2 · FRAMEWORK 5 NIVEAUX — STAR SECTION */
+#sec-framework{background:radial-gradient(ellipse at center top,rgba(201,168,76,0.06),transparent 60%),#0A0A0F;padding:140px 0 160px;position:relative}
+#sec-framework::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--b2),transparent)}
+.fw-progress{max-width:var(--mw);margin:60px auto 40px;padding:0 32px;position:relative}
+.fw-progress-bar{height:2px;background:rgba(255,255,255,0.06);border-radius:2px;position:relative;overflow:hidden}
+.fw-progress-fill{position:absolute;top:0;left:0;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:width 2s var(--ease);box-shadow:0 0 20px var(--gg)}
+.fw-levels{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;max-width:var(--mw);margin:0 auto;padding:0 32px}
+.fw-lvl{background:linear-gradient(180deg,rgba(20,18,30,0.8),rgba(10,10,15,0.9));backdrop-filter:blur(20px);border:1px solid var(--b1);border-radius:18px;padding:28px 22px;position:relative;transition:all .5s var(--ease);opacity:.6;transform:translateY(20px)}
+.fw-lvl.revealed{opacity:1;transform:translateY(0)}
+.fw-lvl-num{font-family:var(--fm);font-size:11px;letter-spacing:0.2em;color:var(--g2);margin-bottom:16px}
+.fw-lvl-name{font-family:var(--fh);font-size:20px;font-weight:600;letter-spacing:-0.02em;color:var(--w);margin-bottom:10px}
+.fw-lvl-desc{font-size:13px;color:var(--g1);line-height:1.55;margin-bottom:16px;min-height:62px}
+.fw-lvl-ex{font-family:var(--fa);font-style:italic;font-size:13px;color:var(--gold3);padding:10px 0;border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);margin-bottom:16px}
+.fw-lvl-checks{list-style:none;padding:0;margin:0}
+.fw-lvl-checks li{font-family:var(--fm);font-size:10px;color:var(--g1);padding:3px 0;display:flex;gap:6px}
+.fw-lvl-checks li.ok::before{content:'✓';color:var(--grn);font-weight:bold}
+.fw-lvl-checks li.no::before{content:'✗';color:var(--g3)}
+.fw-lvl-tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:9px;font-weight:600;padding:4px 10px;border-radius:100px;background:var(--bg);border:1px solid var(--b2);color:var(--g2);letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap}
+.fw-lvl.hl{border-color:rgba(201,168,76,0.4);box-shadow:0 0 0 1px rgba(201,168,76,0.15),0 30px 80px rgba(201,168,76,0.1),0 0 50px rgba(201,168,76,0.08);background:linear-gradient(180deg,rgba(40,32,20,0.9),rgba(20,16,10,0.95))}
+.fw-lvl.hl .fw-lvl-num{color:var(--gold)}
+.fw-lvl.hl .fw-lvl-tag{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);border-color:var(--gold)}
+.fw-lvl.hl::after{content:'';position:absolute;inset:-1px;border-radius:18px;padding:1px;background:linear-gradient(135deg,var(--gold),transparent,var(--gold));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:fwglow 4s ease infinite}
+@keyframes fwglow{0%,100%{opacity:.5}50%{opacity:1}}
+@media(max-width:1100px){.fw-levels{grid-template-columns:repeat(2,1fr)}.fw-lvl-desc{min-height:auto}}
+@media(max-width:600px){.fw-levels{grid-template-columns:1fr}}
+
+/* 3 · LE VRAI DIAGNOSTIC */
+#sec-diagnostic{background:radial-gradient(ellipse 95% 80% at center,rgba(46,38,66,0.88),rgba(10,10,15,0.82) 70%);padding:120px 0 100px;position:relative;overflow:hidden}
+#sec-diagnostic::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.15),transparent)}
+#sec-diagnostic::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--b2),transparent)}
+.dg-spotlight{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(201,168,76,0.09),transparent 60%);pointer-events:none;z-index:0}
+.dg-content{position:relative;z-index:2;text-align:center;max-width:820px;margin:0 auto}
+.dg-title{font-family:var(--fh);font-size:clamp(2rem,4.5vw,3.4rem);font-weight:600;letter-spacing:-0.03em;line-height:1.08;margin-bottom:24px}
+.dg-title .hl{position:relative;display:inline-block}
+.dg-title .hl::after{content:'';position:absolute;bottom:-2px;left:-4px;right:-4px;height:12px;background:linear-gradient(90deg,var(--gold),var(--gold2));opacity:.25;z-index:-1;border-radius:4px}
+.dg-desc{font-size:16px;color:var(--g1);line-height:1.75;max-width:620px;margin:0 auto 60px}
+.dg-desc strong{color:var(--w);font-weight:600;font-family:var(--fa);font-style:italic}
+.dg-compare{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;max-width:820px;margin:0 auto;align-items:stretch}
+.dg-col{padding:36px 30px;border-radius:18px;background:linear-gradient(180deg,rgba(20,18,30,0.7),rgba(10,10,15,0.85));border:1px solid var(--b1);text-align:left}
+.dg-col.before{border-color:rgba(255,255,255,0.05)}
+.dg-col.after{border-color:rgba(201,168,76,0.3);background:linear-gradient(180deg,rgba(40,32,20,0.6),rgba(20,16,10,0.8));box-shadow:0 20px 60px rgba(201,168,76,0.09)}
+.dg-col-label{font-family:var(--fm);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:20px}
+.dg-col.before .dg-col-label{color:var(--g3)}
+.dg-col.after .dg-col-label{color:var(--gold)}
+.dg-col-list{list-style:none;padding:0;margin:0}
+.dg-col-list li{font-size:14px;line-height:1.6;padding:10px 0;border-bottom:1px solid var(--b1);display:flex;align-items:flex-start;gap:10px}
+.dg-col-list li:last-child{border-bottom:none}
+.dg-col-list li::before{font-family:var(--fm);font-size:11px;flex-shrink:0;margin-top:2px}
+.dg-col.before .dg-col-list li{color:var(--g1)}
+.dg-col.before .dg-col-list li::before{content:'—';color:var(--g3)}
+.dg-col.after .dg-col-list li{color:var(--w)}
+.dg-col.after .dg-col-list li::before{content:'▸';color:var(--gold)}
+.dg-arrow{display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--gold);animation:dgpulse 2s ease-in-out infinite}
+@keyframes dgpulse{0%,100%{transform:translateX(0);opacity:.6}50%{transform:translateX(6px);opacity:1}}
+@media(max-width:800px){.dg-compare{grid-template-columns:1fr}.dg-arrow{transform:rotate(90deg);padding:10px 0}}
+
+/* 4 · LA MÉTHODE — 4 étapes */
+#sec-methode{background:radial-gradient(ellipse 95% 80% at center,rgba(46,38,66,0.88),rgba(10,10,15,0.82) 70%);padding:120px 0 100px;position:relative;overflow:hidden}
+#sec-methode::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.15),transparent)}
+#sec-methode::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--b2),transparent)}
+#sec-methode .wrap-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(201,168,76,0.09),transparent 60%);pointer-events:none;z-index:0}
+.mt-timeline{position:relative;max-width:var(--mw);margin:0 auto 44px;padding:0 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;height:44px;align-items:center;z-index:3}
+.mt-tl-cell{display:flex;justify-content:center;align-items:center;position:relative}
+.mt-tl-line{position:absolute;top:50%;height:2px;background:linear-gradient(90deg,rgba(201,168,76,0.12),rgba(201,168,76,0.22),rgba(201,168,76,0.12));transform:translateY(-50%);z-index:1;pointer-events:none}
+.mt-tl-progress{position:absolute;top:50%;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:translateY(-50%);z-index:2;pointer-events:none;box-shadow:0 0 12px rgba(201,168,76,0.5);width:0}
+.mt-tl-pulse{position:absolute;top:50%;left:0;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#F5E7A8 0%,var(--gold) 60%,rgba(201,168,76,0) 100%);transform:translate(-50%,-50%);z-index:4;pointer-events:none;box-shadow:0 0 10px var(--gold),0 0 22px rgba(201,168,76,0.6);opacity:0}
+.mt-tl-dot{position:relative;width:22px;height:22px;border-radius:50%;background:rgba(10,10,15,0.95);border:1.5px solid rgba(201,168,76,0.45);display:flex;align-items:center;justify-content:center;z-index:3;transition:background .45s ease,border-color .45s ease,box-shadow .45s ease,transform .45s ease}
+.mt-tl-dot svg{width:12px;height:12px}
+.mt-tl-dot svg path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .4s .05s ease-out}
+.mt-tl-dot.done{background:#16a34a;border-color:#4ade80;box-shadow:0 0 8px rgba(74,222,128,0.7),0 0 18px rgba(34,197,94,0.35);transform:scale(1.1)}
+.mt-tl-dot.done svg path{stroke-dashoffset:0}
+.mt-tl-lbl{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--g2);white-space:nowrap;transition:color .45s ease}
+.mt-tl-dot.done + .mt-tl-lbl,.mt-tl-cell.done .mt-tl-lbl{color:var(--gold)}
+.mt-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:var(--mw);margin:0 auto;padding:0 32px}
+.mt-step.lit{border-color:rgba(201,168,76,0.35);box-shadow:0 10px 40px rgba(201,168,76,0.1),0 0 0 1px rgba(201,168,76,0.1) inset}
+.mt-step{background:linear-gradient(180deg,rgba(24,24,34,0.85),rgba(14,14,20,0.95));border:1px solid var(--b1);border-radius:20px;padding:32px 26px;position:relative;transition:all .4s var(--ease)}
+.mt-step:hover{border-color:rgba(201,168,76,0.25);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.mt-step-num{font-family:var(--fa);font-style:italic;font-size:48px;color:var(--gold);line-height:1;margin-bottom:8px;opacity:.8}
+.mt-step-duration{font-family:var(--fm);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--g2);margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--b1)}
+.mt-step h3{font-family:var(--fh);font-size:22px;font-weight:600;letter-spacing:-0.02em;color:var(--w);margin-bottom:14px}
+.mt-step-desc{font-size:13px;color:var(--g1);line-height:1.65;margin-bottom:18px;min-height:80px}
+.mt-step-list{list-style:none;padding:0;margin:0}
+.mt-step-list li{font-size:12px;color:var(--g1);padding:5px 0;display:flex;gap:8px;line-height:1.5}
+.mt-step-list li::before{content:'▸';color:var(--gold);flex-shrink:0}
+.mt-step-list li strong{color:var(--w);font-weight:600}
+.mt-step.feat{border-color:rgba(201,168,76,0.35);background:linear-gradient(180deg,rgba(40,32,20,0.8),rgba(20,16,10,0.95));box-shadow:0 10px 40px rgba(201,168,76,0.08)}
+.mt-step.feat .mt-step-num{color:var(--gold2);opacity:1}
+@media(max-width:1100px){.mt-steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.mt-steps{grid-template-columns:1fr}.mt-step-desc{min-height:auto}}
+
+/* 5 · LES PREUVES CONCRÈTES */
+#sec-preuves{background:radial-gradient(ellipse 95% 80% at center,rgba(46,38,66,0.88),rgba(10,10,15,0.82) 70%);padding:120px 0 100px;position:relative;overflow:hidden}
+#sec-preuves::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.15),transparent)}
+#sec-preuves::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--b2),transparent)}
+#sec-preuves .wrap-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(201,168,76,0.09),transparent 60%);pointer-events:none;z-index:0}
+.pr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:var(--mw);margin:0 auto;padding:0 32px;position:relative;z-index:2}
+.pr-card{background:linear-gradient(180deg,rgba(20,18,30,0.9),rgba(10,10,15,0.95));border:1px solid var(--b1);border-radius:20px;overflow:hidden;transition:all .4s var(--ease)}
+.pr-card:hover{transform:translateY(-6px);border-color:rgba(201,168,76,0.25);box-shadow:0 30px 80px rgba(0,0,0,0.5)}
+.pr-frame{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#1a1a24,#0f0f18);overflow:hidden;border-bottom:1px solid var(--b1)}
+.pr-frame-bar{position:absolute;top:0;left:0;right:0;height:26px;background:#15151d;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--b1);z-index:2}
+.pr-frame-bar-dot{width:8px;height:8px;border-radius:50%}
+.pr-frame-bar-dot:nth-child(1){background:#ff5f56}
+.pr-frame-bar-dot:nth-child(2){background:#ffbd2e}
+.pr-frame-bar-dot:nth-child(3){background:#27c93f}
+.pr-frame-bar-url{flex:1;text-align:center;font-family:var(--fm);font-size:9px;color:var(--g3);padding:0 12px}
+.pr-mock{position:absolute;top:26px;left:0;right:0;bottom:0;padding:16px;display:flex;flex-direction:column;gap:8px;font-family:var(--fm);font-size:9px;color:var(--g2);overflow:hidden}
+.pr-mock-head{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--b1)}
+.pr-mock-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px var(--gg)}
+.pr-mock-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--b1)}
+.pr-mock-row span{color:var(--g1)}
+.pr-mock-row strong{color:var(--gold);font-weight:600}
+.pr-mock-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.pr-mock-kpi div{text-align:center;padding:6px 4px;background:rgba(201,168,76,0.09);border:1px solid rgba(201,168,76,0.1);border-radius:4px}
+.pr-mock-kpi div b{display:block;color:var(--gold);font-size:14px;font-family:var(--fh)}
+.pr-body{padding:24px 26px 28px}
+.pr-body h3{font-family:var(--fh);font-size:18px;font-weight:600;letter-spacing:-0.01em;color:var(--w);margin-bottom:10px}
+.pr-body p{font-size:13px;color:var(--g1);line-height:1.65}
+@media(max-width:1000px){.pr-grid{grid-template-columns:1fr}}
+
+/* 5.5 · L'ARCHITECTE (founder) */
+#sec-founder{background:radial-gradient(ellipse 95% 80% at center,rgba(46,38,66,0.88),rgba(10,10,15,0.82) 70%);padding:120px 0 100px;position:relative;overflow:hidden}
+#sec-founder::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.15),transparent)}
+#sec-founder::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--b2),transparent)}
+#sec-founder .wrap-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(201,168,76,0.09),transparent 60%);pointer-events:none;z-index:0}
+.fd-grid{display:grid;grid-template-columns:380px 1fr;gap:64px;align-items:center;position:relative;z-index:2;max-width:var(--mw);margin:0 auto;padding:0 32px}
+.fd-photo-wrap{position:relative}
+.fd-photo{aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid rgba(201,168,76,0.25);box-shadow:0 30px 80px rgba(0,0,0,0.55);position:relative;background:linear-gradient(135deg,#22222E,#0A0A0F)}
+.fd-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,15,0.35) 100%);pointer-events:none;z-index:2}
+.fd-photo img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+.fd-photo-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--g3);font-family:var(--fm);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;gap:12px;z-index:1}
+.fd-photo-placeholder::before{content:'◆';font-size:32px;color:var(--gold);opacity:.4}
+.fd-photo-corner{position:absolute;width:44px;height:44px;border:1px solid var(--gold);opacity:0.7;z-index:3}
+.fd-photo-corner.tl{top:-10px;left:-10px;border-right:none;border-bottom:none}
+.fd-photo-corner.br{bottom:-10px;right:-10px;border-left:none;border-top:none}
+.fd-content{max-width:600px}
+.fd-label{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border:1px solid rgba(201,168,76,0.12);border-radius:100px;background:rgba(201,168,76,0.04);font-family:var(--fm);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.fd-name{font-family:var(--fh);font-size:clamp(2rem,4.2vw,3.2rem);font-weight:600;letter-spacing:-0.03em;line-height:1.08;margin-bottom:24px}
+.fd-bio{font-size:15px;line-height:1.75;color:var(--g1);margin-bottom:32px}
+.fd-bio strong{color:var(--w);font-weight:600}
+.fd-highlights{display:flex;gap:40px;margin-bottom:32px;padding:24px 0;border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);flex-wrap:wrap}
+.fd-hl{text-align:left}
+.fd-hl-num{font-family:var(--fa);font-style:italic;font-size:44px;color:var(--gold);line-height:1;margin-bottom:4px}
+.fd-hl-label{font-family:var(--fm);font-size:10px;color:var(--g2);text-transform:uppercase;letter-spacing:0.08em;line-height:1.4;max-width:140px}
+.fd-quote{font-family:var(--fa);font-style:italic;font-size:18px;line-height:1.55;color:var(--w);padding-left:20px;border-left:2px solid var(--gold);margin-top:8px}
+@media(max-width:900px){.fd-grid{grid-template-columns:1fr;gap:44px;text-align:center}.fd-photo-wrap{max-width:320px;margin:0 auto}.fd-highlights{justify-content:center}.fd-quote{text-align:left;max-width:540px;margin:8px auto 0}.fd-label{margin-left:auto;margin-right:auto}}
+
+/* 6 · FAQ anti-objections */
+#sec-faq{background:radial-gradient(ellipse 95% 80% at center,rgba(46,38,66,0.88),rgba(10,10,15,0.82) 70%);padding:120px 0 100px;position:relative;overflow:hidden}
+#sec-faq::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.15),transparent)}
+#sec-faq::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--b2),transparent)}
+#sec-faq .wrap-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(201,168,76,0.09),transparent 60%);pointer-events:none;z-index:0}
+.fq-list{max-width:820px;margin:0 auto;padding:0 32px}
+.fq-item{border-bottom:1px solid var(--b1);transition:all .3s var(--ease)}
+.fq-q{font-family:var(--fh);font-size:clamp(1.05rem,1.8vw,1.25rem);font-weight:500;cursor:pointer;padding:26px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--w);transition:color 0.3s}
+.fq-q:hover{color:var(--gold)}
+.fq-t{width:28px;height:28px;border-radius:50%;border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--g1);flex-shrink:0;transition:all 0.4s var(--ease)}
+.fq-item.open .fq-t{transform:rotate(45deg);border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.08)}
+.fq-a{max-height:0;overflow:hidden;transition:max-height 0.5s var(--ease),padding 0.3s}
+.fq-item.open .fq-a{max-height:400px;padding:0 0 26px 0}
+.fq-a p{font-size:15px;color:var(--g1);line-height:1.75;max-width:680px}
+.fq-a p strong{color:var(--w);font-weight:600}
+
+/* 7 · CTA FINAL massif */
+#sec-cta{padding:140px 0 160px;position:relative;overflow:hidden}
+#sec-cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,168,76,0.1),transparent 60%);z-index:0}
+#sec-cta::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,var(--bg) 100%);z-index:0}
+.cta-box{max-width:820px;margin:0 auto;padding:0 32px;text-align:center;position:relative;z-index:2}
+.cta-box h2{font-family:var(--fh);font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:600;letter-spacing:-0.035em;line-height:1.05;margin-bottom:26px}
+.cta-box p{font-size:17px;color:var(--g1);line-height:1.75;max-width:620px;margin:0 auto 44px}
+.cta-box p strong{color:var(--w);font-weight:600}
+.cta-btn{display:inline-flex;align-items:center;gap:14px;font-family:var(--fh);font-weight:700;font-size:17px;padding:22px 54px;border-radius:100px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0A0A0F;text-decoration:none;box-shadow:0 10px 50px rgba(201,168,76,0.4),0 0 0 1px rgba(255,255,255,0.15) inset;transition:all 0.4s;position:relative;overflow:hidden}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 16px 60px rgba(201,168,76,0.6)}
+.cta-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,0.3),transparent);transition:left 0.7s}
+.cta-btn:hover::before{left:100%}
+.cta-btn span{position:relative;z-index:1}
+.cta-btn-arrow{position:relative;z-index:1;font-size:20px}
+.cta-url{display:block;font-family:var(--fm);font-size:12px;color:var(--g2);margin-top:20px;letter-spacing:0.05em}
+.cta-trust{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:36px;padding-top:30px;border-top:1px solid var(--b1);max-width:600px;margin-left:auto;margin-right:auto}
+.cta-trust-item{display:flex;align-items:center;gap:8px;font-family:var(--fm);font-size:11px;color:var(--g2)}
+.cta-trust-item::before{content:'◆';color:var(--gold)}
+.cta-promise{margin-top:42px;padding:22px 28px;background:rgba(201,168,76,0.04);border:1px dashed rgba(201,168,76,0.2);border-radius:16px;font-family:var(--fa);font-style:italic;font-size:15px;color:var(--g1);line-height:1.6;max-width:680px;margin-left:auto;margin-right:auto}
+.cta-promise em{color:var(--gold2);font-style:italic;font-weight:500;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* === FOOTER === */
+footer{border-top:1px solid var(--b1);padding:56px 0 36px;position:relative;z-index:1}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:var(--mw);margin:0 auto;padding:0 32px 40px;border-bottom:1px solid var(--b1)}
+.fb{font-family:var(--fh);font-size:22px;font-weight:600;color:var(--w);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.fb-d{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gg)}
+.fd{font-size:13px;color:var(--g1);line-height:1.65;max-width:340px}
+.fc-col h4{font-family:var(--fg);font-size:11px;font-weight:600;color:var(--g1);text-transform:uppercase;letter-spacing:0.14em;margin-bottom:16px}
+.fc-col a{display:block;color:var(--g2);text-decoration:none;font-size:13px;padding:5px 0;transition:color 0.3s;font-family:var(--fg)}
+.fc-col a:hover{color:var(--w)}
+.fbot{max-width:var(--mw);margin:0 auto;padding:24px 32px 0;display:flex;justify-content:space-between;align-items:center;font-family:var(--fm);font-size:10px;color:var(--g3)}
+.fbot a{color:var(--g3);text-decoration:none;transition:color 0.3s}.fbot a:hover{color:var(--g1)}
+
+@media(max-width:768px){.nv-links{display:none}.hero-ctas,.hero-badges{flex-direction:column;align-items:center}.sec,#sec-miroir,#sec-framework,#sec-diagnostic,#sec-methode,#sec-preuves,#sec-faq,#sec-cta{padding:80px 0}.fg{grid-template-columns:1fr}.fbot{flex-direction:column;gap:10px;text-align:center}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div id="vantaBg"></div>
+<div class="hero-overlay"></div>
+<div class="scroll-p" id="sp"></div>
+
+<nav id="nav"><div class="nv">
+  <a href="#" class="logo"><span class="logo-dot"></span>Pulse</a>
+  <div class="nv-links">
+    <a href="#sec-framework" class="nv-link">Framework</a>
+    <a href="#sec-methode" class="nv-link">M&eacute;thode</a>
+    <a href="#sec-preuves" class="nv-link">Preuves</a>
+    <a href="#sec-founder" class="nv-link">L'architecte</a>
+    <a href="#sec-faq" class="nv-link">FAQ</a>
+    <a href="#sec-cta" class="nv-cta"><span>Diagnostic offert</span></a>
+  </div>
+</div></nav>
+
+<!-- HERO (INCHANGÉ) -->
+<section class="hero">
+  <div class="hf fc-1 fc" id="f1"><div class="fc-t">Gains observ&eacute;s <span class="fc-bg">Moyenne</span></div><div class="fc-bars"><div class="fc-b on"></div><div class="fc-b on"></div><div class="fc-b on"></div><div class="fc-b on"></div><div class="fc-b on" style="opacity:.5"></div></div><div class="fc-sts"><div class="fc-s"><div class="fc-sn">&minus;40%</div><div class="fc-sl">T&acirc;ches</div></div><div class="fc-s"><div class="fc-sn">18h</div><div class="fc-sl">/ semaine</div></div><div class="fc-s"><div class="fc-sn">+30%</div><div class="fc-sl">Productivit&eacute;</div></div></div></div>
+  <div class="hf fc-2 fc" id="f2"><div class="fc-bl">ROI moyen</div><div class="fc-bn">&times;4</div><div class="fc-bc">observ&eacute; sur 6 mois</div></div>
+  <div class="hf fc-3 fc" id="f3"><div class="fc-t">Votre parcours Pulse</div><div class="fc-rows"><div class="fc-row"><div class="fc-d"></div><div class="fc-rt">Audit IA strat&eacute;gique</div><div class="fc-rs">Offert</div></div><div class="fc-row"><div class="fc-d"></div><div class="fc-rt">Agents Claude custom</div><div class="fc-rs">Sur-mesure</div></div><div class="fc-row"><div class="fc-d"></div><div class="fc-rt">Formation &eacute;quipe</div><div class="fc-rs">Incluse</div></div></div></div>
+  <div class="hf fc-4 fc" id="f4"><div class="fc-nf"><div class="fc-ni">◆</div><div><div class="fc-nt"><strong>Audit IA</strong> offert</div><div class="fc-nm">30 minutes &mdash; sans engagement</div></div></div><div class="fc-nf"><div class="fc-ni">◆</div><div><div class="fc-nt"><strong>1er agent</strong> en production</div><div class="fc-nm">4 &agrave; 8 semaines</div></div></div></div>
+
+  <div class="hero-label" id="hl"><span class="hero-label-dot"></span><span class="hero-label-text">Studio d'architecture IA &middot; TPE &amp; PME B2B</span></div>
+  <h1 id="hh">L'IA comme <em class="serif">syst&egrave;me.</em><br/>Pas comme <span class="accent">gadget.</span></h1>
+  <p class="hero-sub" id="hs">Pulse con&ccedil;oit, d&eacute;ploie et maintient vos agents Claude sur-mesure. <strong>Pour les TPE et PME B2B qui veulent un vrai syst&egrave;me, pas une formation de plus.</strong></p>
+  <div class="hero-ctas" id="hc"><a href="#sec-cta" class="bp"><span>Diagnostic offert &mdash; 30 min</span></a><a href="#sec-framework" class="bs">D&eacute;couvrir les 5 niveaux</a></div>
+  <div class="hero-badges" id="hbg">
+    <div class="hero-certs">
+      <span class="hero-certs-label">Certifi&eacute;</span>
+      <div class="cert"><div class="cert-logo"><img src="assets/anthropic.webp" alt="Anthropic"></div><span class="cert-name">Anthropic</span></div>
+      <div class="cert"><div class="cert-logo"><img src="assets/google-ai.png" alt="Google AI"></div><span class="cert-name">Google AI</span></div>
+      <div class="cert"><div class="cert-logo"><img src="assets/hubspot.png" alt="HubSpot"></div><span class="cert-name">HubSpot</span></div>
+    </div>
+    <div class="hero-badges-row">
+      <div class="hb"><div class="hb-i">◆</div><div><span class="hb-n">15 ans</span> de sales B2B</div></div>
+      <div class="hb"><div class="hb-i">◆</div><div>Agents d&eacute;ploy&eacute;s en <span class="hb-n">production</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="dv"></div>
+<div class="tick"><div class="tick-l"><span>Technologies &amp; Expertise</span></div><div class="tick-t" id="ticker"></div></div>
+<div class="dv"></div>
+
+<!-- 1 · LE MIROIR -->
+<section id="sec-miroir">
+  <div class="wrap-glow"></div>
+  <div class="miroir-title">
+    <div class="sl" style="margin-bottom:24px">Le miroir</div>
+    <h2>Vous avez test&eacute; ChatGPT.<br/><em class="serif">Et puis, plus rien.</em></h2>
+    <p>Vous n'&ecirc;tes pas seul. Ce n'est pas votre faute &mdash; c'est la m&eacute;thode.</p>
+  </div>
+  <div class="miroir-stats">
+    <div class="miroir-stat"><div class="miroir-stat-num" data-target="56">0</div><div class="miroir-stat-label">des dirigeants ne voient <strong>aucun ROI</strong> de leurs investissements IA</div></div>
+    <div class="miroir-stat"><div class="miroir-stat-num" data-target="72">0</div><div class="miroir-stat-label">ne trouvent pas d'<strong>usage concret</strong> pour l'IA dans leur activit&eacute;</div></div>
+    <div class="miroir-stat"><div class="miroir-stat-num" data-target="15">0</div><div class="miroir-stat-label">seulement des entreprises <strong>forment vraiment</strong> leurs &eacute;quipes</div></div>
+    <div class="miroir-stat"><div class="miroir-stat-num" data-target="5">0</div><div class="miroir-stat-label">en tirent une <strong>valeur r&eacute;elle</strong> mesurable</div></div>
+  </div>
+  <div class="miroir-sources">Sources : France Num 2025 &middot; BPI Le Lab &middot; Usine Digitale 2026</div>
+</section>
+
+<!-- 2 · FRAMEWORK 5 NIVEAUX ⭐ -->
+<section id="sec-framework">
+  <div class="sh">
+    <div class="sl">Le framework Pulse</div>
+    <h2 class="st">Il existe 5 niveaux d'usage de l'IA.<br/>Le vrai levier commence au <em class="serif">niveau 4.</em></h2>
+    <p class="ss">La plupart des entreprises s'arr&ecirc;tent au niveau 2. Voil&agrave; ce qui se passe au-dessus &mdash; et pourquoi c'est l&agrave; que tout se joue.</p>
+  </div>
+
+  <div class="fw-progress"><div class="fw-progress-bar"><div class="fw-progress-fill" id="fw-fill"></div></div></div>
+
+  <div class="fw-levels">
+    <div class="fw-lvl" id="lv1">
+      <div class="fw-lvl-num">NIVEAU 01</div>
+      <div class="fw-lvl-name">Prompt</div>
+      <div class="fw-lvl-desc">Une t&acirc;che ponctuelle demand&eacute;e &agrave; Claude, sans m&eacute;moire ni contexte.</div>
+      <div class="fw-lvl-ex">"&Eacute;cris-moi un mail de relance."</div>
+      <ul class="fw-lvl-checks"><li class="ok">Gratuit, instantan&eacute;</li><li class="no">Z&eacute;ro m&eacute;moire</li><li class="no">Pas de contexte</li></ul>
+    </div>
+    <div class="fw-lvl" id="lv2">
+      <div class="fw-lvl-tag">Vous &ecirc;tes ici</div>
+      <div class="fw-lvl-num">NIVEAU 02</div>
+      <div class="fw-lvl-name">Projet</div>
+      <div class="fw-lvl-desc">Un espace avec contexte partag&eacute; et des fichiers de r&eacute;f&eacute;rence.</div>
+      <div class="fw-lvl-ex">"Mes documents, mes r&egrave;gles."</div>
+      <ul class="fw-lvl-checks"><li class="ok">Contexte gard&eacute;</li><li class="ok">Fichiers de r&eacute;f</li><li class="no">Cloisonn&eacute; par sujet</li></ul>
+    </div>
+    <div class="fw-lvl" id="lv3">
+      <div class="fw-lvl-num">NIVEAU 03</div>
+      <div class="fw-lvl-name">Skill</div>
+      <div class="fw-lvl-desc">Une proc&eacute;dure que Claude m&eacute;morise et r&eacute;ex&eacute;cute &agrave; l'identique.</div>
+      <div class="fw-lvl-ex">"Mon process de qualif client."</div>
+      <ul class="fw-lvl-checks"><li class="ok">R&eacute;p&eacute;table</li><li class="ok">Coh&eacute;rent</li><li class="no">Isol&eacute;, pas d'outils</li></ul>
+    </div>
+    <div class="fw-lvl hl" id="lv4">
+      <div class="fw-lvl-tag">Le vrai levier</div>
+      <div class="fw-lvl-num">NIVEAU 04</div>
+      <div class="fw-lvl-name">Agent custom</div>
+      <div class="fw-lvl-desc">Un collaborateur sp&eacute;cialis&eacute; avec son p&eacute;rim&egrave;tre, ses outils et sa m&eacute;moire.</div>
+      <div class="fw-lvl-ex">"Mon r&eacute;dacteur LinkedIn autonome."</div>
+      <ul class="fw-lvl-checks"><li class="ok">Autonome</li><li class="ok">Connect&eacute; aux outils</li><li class="ok">Levier structurel</li></ul>
+    </div>
+    <div class="fw-lvl" id="lv5">
+      <div class="fw-lvl-num">NIVEAU 05</div>
+      <div class="fw-lvl-name">&Eacute;quipe d'agents</div>
+      <div class="fw-lvl-desc">Plusieurs agents qui collaborent comme une vraie organisation.</div>
+      <div class="fw-lvl-ex">"Mon &eacute;quipe Claude en production."</div>
+      <ul class="fw-lvl-checks"><li class="ok">Orchestration</li><li class="ok">Division du travail</li><li class="ok">L'IA devient une &eacute;quipe</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · LE VRAI DIAGNOSTIC -->
+<section id="sec-diagnostic">
+  <div class="dg-spotlight"></div>
+  <div class="wrap">
+    <div class="dg-content">
+      <div class="sl" style="margin-bottom:20px">Votre situation</div>
+      <h2 class="dg-title">Vos &eacute;quipes sont probablement <span class="hl">au niveau 2</span>.<br/>Le levier commence <em class="serif">au niveau 4</em>.</h2>
+      <p class="dg-desc">Elles ouvrent ChatGPT, posent des questions, ferment l'onglet. Peut-&ecirc;tre avez-vous cr&eacute;&eacute; des Projets pour des cas pr&eacute;cis (niveau 3). Et l&agrave;, &ccedil;a bloque. Parce que passer au niveau 4, ce n'est plus former &mdash; <strong>c'est architecturer</strong>.</p>
+
+      <div class="dg-compare">
+        <div class="dg-col before">
+          <div class="dg-col-label">Niveau 2 aujourd'hui</div>
+          <ul class="dg-col-list">
+            <li>Stagiaire &agrave; qui on demande</li>
+            <li>Licences sous-utilis&eacute;es</li>
+            <li>Effort dispers&eacute;</li>
+            <li>Pas de ROI mesurable</li>
+            <li>Pas d'autonomie</li>
+          </ul>
+        </div>
+        <div class="dg-arrow">→</div>
+        <div class="dg-col after">
+          <div class="dg-col-label">Niveau 4 demain</div>
+          <ul class="dg-col-list">
+            <li>Collaborateur qui ex&eacute;cute</li>
+            <li>Agents en production</li>
+            <li>Levier structurel</li>
+            <li>Temps gagn&eacute; quantifiable</li>
+            <li>Autonomie document&eacute;e</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · LA MÉTHODE -->
+<section id="sec-methode">
+  <div class="wrap-glow"></div>
+  <div class="sh">
+    <div class="sl">La m&eacute;thode</div>
+    <h2 class="st">Diagnostic. Architecture. Production. <em class="serif">Transmission.</em></h2>
+    <p class="ss">Un parcours en 4 &eacute;tapes. De 30 minutes &agrave; 8 semaines. Du premier &eacute;change &agrave; des agents qui tournent dans votre production.</p>
+  </div>
+  <div class="mt-timeline" id="mtTimeline">
+    <div class="mt-tl-line" id="mtTlLine"></div>
+    <div class="mt-tl-progress" id="mtTlProgress"></div>
+    <div class="mt-tl-cell"><div class="mt-tl-dot"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5"/></svg></div><span class="mt-tl-lbl">Diagnostic</span></div>
+    <div class="mt-tl-cell"><div class="mt-tl-dot"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5"/></svg></div><span class="mt-tl-lbl">Architecture</span></div>
+    <div class="mt-tl-cell"><div class="mt-tl-dot"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5"/></svg></div><span class="mt-tl-lbl">Production</span></div>
+    <div class="mt-tl-cell"><div class="mt-tl-dot"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5"/></svg></div><span class="mt-tl-lbl">Transmission</span></div>
+    <div class="mt-tl-pulse" id="mtTlPulse"></div>
+  </div>
+  <div class="mt-steps">
+    <div class="mt-step feat">
+      <div class="mt-step-num">01</div>
+      <div class="mt-step-duration">30 minutes &middot; offert</div>
+      <h3>Diagnostic</h3>
+      <p class="mt-step-desc">Un &eacute;change direct. J'identifie votre niveau actuel, vos 3 cas d'usage prioritaires, et le temps qu'il faudrait pour les mettre en production.</p>
+      <ul class="mt-step-list">
+        <li>Framework 5 niveaux appliqu&eacute; &agrave; vous</li>
+        <li>Cartographie &eacute;crite &agrave; emporter</li>
+        <li><strong>Aucun engagement</strong></li>
+      </ul>
+    </div>
+    <div class="mt-step">
+      <div class="mt-step-num">02</div>
+      <div class="mt-step-duration">2 &agrave; 3 semaines</div>
+      <h3>Architecture</h3>
+      <p class="mt-step-desc">Conception des agents Claude sur-mesure pour vos process. Int&eacute;gration pens&eacute;e pour votre stack existante.</p>
+      <ul class="mt-step-list">
+        <li>Agents sp&eacute;cialis&eacute;s par m&eacute;tier</li>
+        <li>Connect&eacute;s &agrave; vos outils (CRM, Notion, Gmail, n8n)</li>
+        <li><strong>Conformit&eacute; AI Act + RGPD</strong></li>
+      </ul>
+    </div>
+    <div class="mt-step">
+      <div class="mt-step-num">03</div>
+      <div class="mt-step-duration">2 &agrave; 4 semaines</div>
+      <h3>Production</h3>
+      <p class="mt-step-desc">D&eacute;ploiement en environnement r&eacute;el. Vos premiers agents tournent sur vos vrais sujets avec vos &eacute;quipes.</p>
+      <ul class="mt-step-list">
+        <li>Tests en r&eacute;el avec vos &eacute;quipes</li>
+        <li>Ajustements continus</li>
+        <li><strong>Support d&eacute;di&eacute; pendant le d&eacute;ploiement</strong></li>
+      </ul>
+    </div>
+    <div class="mt-step">
+      <div class="mt-step-num">04</div>
+      <div class="mt-step-duration">Continu</div>
+      <h3>Transmission</h3>
+      <p class="mt-step-desc">Formation de vos &eacute;quipes &agrave; maintenir et faire &eacute;voluer les agents. Vous restez autonomes.</p>
+      <ul class="mt-step-list">
+        <li>Documentation compl&egrave;te</li>
+        <li>Montr&eacute;e en compte vos &eacute;quipes</li>
+        <li><strong>Maintenance mensuelle optionnelle</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · LES PREUVES -->
+<section id="sec-preuves">
+  <div class="wrap-glow"></div>
+  <div class="sh">
+    <div class="sl">Preuves</div>
+    <h2 class="st">Ce que j'utilise pour faire tourner Pulse.<br/><em class="serif">C'est exactement</em> ce que je livre &agrave; mes clients.</h2>
+    <p class="ss">Pas de d&eacute;mo marketing. Voici les syst&egrave;mes r&eacute;els qui op&egrave;rent ma bo&icirc;te chaque jour. Transparence totale.</p>
+  </div>
+  <div class="pr-grid">
+    <div class="pr-card">
+      <div class="pr-frame">
+        <div class="pr-frame-bar"><span class="pr-frame-bar-dot"></span><span class="pr-frame-bar-dot"></span><span class="pr-frame-bar-dot"></span><span class="pr-frame-bar-url">pulse-command-center.html</span></div>
+        <div class="pr-mock">
+          <div class="pr-mock-head"><span class="pr-mock-dot"></span><strong style="color:var(--gold)">PILOTAGE PULSE</strong><span style="margin-left:auto">36%</span></div>
+          <div class="pr-mock-row"><span>🎯 Pilotage</span><strong>69%</strong></div>
+          <div class="pr-mock-row"><span>💰 Acquisition</span><strong>39%</strong></div>
+          <div class="pr-mock-row"><span>📢 Visibilit&eacute;</span><strong>33%</strong></div>
+          <div class="pr-mock-row"><span>⚡ Livraison</span><strong>17%</strong></div>
+          <div class="pr-mock-row"><span>⚖️ Juridique</span><strong style="color:#f87171">6%</strong></div>
+        </div>
+      </div>
+      <div class="pr-body">
+        <h3>Command Center Pulse</h3>
+        <p>10 d&eacute;partements, 150 projets track&eacute;s, jauge de couverture par fonction. Mon outil de gouvernance quotidien &mdash; et le livrable que je d&eacute;ploie chez mes clients qui veulent un audit Fondation.</p>
+      </div>
+    </div>
+    <div class="pr-card">
+      <div class="pr-frame">
+        <div class="pr-frame-bar"><span class="pr-frame-bar-dot"></span><span class="pr-frame-bar-dot"></span><span class="pr-frame-bar-dot"></span><span class="pr-frame-bar-url">airtable.com/pulse-crm</span></div>
+        <div class="pr-mock">
+          <div class="pr-mock-head"><span class="pr-mock-dot"></span><strong style="color:var(--gold)">CRM PULSE</strong><span style="margin-left:auto">7 tables</span></div>
+          <div class="pr-mock-kpi">
+            <div><b>30</b>Champs<br/>contacts</div>
+            <div><b>7</b>Tables<br/>li&eacute;es</div>
+            <div><b>Auto</b>Enrich.<br/>data.gouv</div>
+          </div>
+          <div class="pr-mock-row" style="margin-top:8px"><span>Contacts</span><strong>Actif</strong></div>
+          <div class="pr-mock-row"><span>Deals</span><strong>Actif</strong></div>
+          <div class="pr-mock-row"><span>Activit&eacute;s</span><strong>Actif</strong></div>
+        </div>
+      </div>
+      <div class="pr-body">
+        <h3>CRM Pulse Airtable</h3>
+        <p>7 tables connect&eacute;es, 30 champs de qualification, enrichissement automatique depuis data.gouv et Pappers. Architecture qu'on reproduit chez chaque client qui veut un CRM pens&eacute; pour l'IA.</p>
+      </div>
+    </div>
+    <div class="pr-card">
+      <div class="pr-frame">
+        <div class="pr-frame-bar"><span class="pr-frame-bar-dot"></span><span class="pr-frame-bar-dot"></span><span class="pr-frame-bar-dot"></span><span class="pr-frame-bar-url">n8n.pulse-agency.io</span></div>
+        <div class="pr-mock">
+          <div class="pr-mock-head"><span class="pr-mock-dot"></span><strong style="color:var(--gold)">GMAIL AUTO-LABEL</strong><span style="margin-left:auto">Actif</span></div>
+          <div class="pr-mock-row"><span>📧 Email entrant</span><strong>→</strong></div>
+          <div class="pr-mock-row"><span>🤖 Classif. Claude</span><strong>→</strong></div>
+          <div class="pr-mock-row"><span>🏷️ Label auto</span><strong>→</strong></div>
+          <div class="pr-mock-row"><span>✉️ R&eacute;ponse brouillon</span><strong>Pr&ecirc;t</strong></div>
+          <div class="pr-mock-kpi" style="margin-top:6px"><div><b>10</b>Labels</div><div><b>24/7</b>Actif</div><div><b>0</b>Manuel</div></div>
+        </div>
+      </div>
+      <div class="pr-body">
+        <h3>Workflow n8n en production</h3>
+        <p>Le workflow Gmail Auto-Labeler qui classe mes emails avec Claude en temps r&eacute;el. 10 labels, r&eacute;ponses pr&eacute;-pr&eacute;par&eacute;es. D&eacute;ploy&eacute; en 48 h. Tourne tous les jours depuis des mois.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5.5 · L'ARCHITECTE -->
+<section id="sec-founder">
+  <div class="wrap-glow"></div>
+  <div class="fd-grid">
+    <div class="fd-photo-wrap">
+      <div class="fd-photo">
+        <div class="fd-photo-placeholder">Photo &agrave; venir</div>
+        <img src="assets/mehdi-portrait.jpg" alt="Mehdi Evreux &mdash; Founder Pulse" onerror="this.style.display='none'">
+      </div>
+      <div class="fd-photo-corner tl"></div>
+      <div class="fd-photo-corner br"></div>
+    </div>
+    <div class="fd-content">
+      <div class="fd-label">L'architecte</div>
+      <h2 class="fd-name">Mehdi Evreux.<br/><em class="serif">15 ans sales B2B. 2 ans full IA.</em></h2>
+      <p class="fd-bio">Apr&egrave;s 15 ans &agrave; structurer des &eacute;quipes commerciales B2B et &agrave; signer des gros contrats, j'ai vu l'IA g&eacute;n&eacute;rative arriver et tout changer. Pendant 2 ans, je me suis form&eacute; &agrave; fond : certifications <strong>Anthropic</strong>, <strong>Google AI</strong>, <strong>HubSpot</strong>. J'ai d&eacute;ploy&eacute; des dizaines d'agents Claude pour faire tourner ma propre bo&icirc;te. Aujourd'hui, je mets cette double expertise au service des dirigeants TPE et PME qui veulent arr&ecirc;ter de tester et commencer &agrave; b&acirc;tir.</p>
+      <div class="fd-highlights">
+        <div class="fd-hl"><div class="fd-hl-num">15</div><div class="fd-hl-label">ans de sales B2B</div></div>
+        <div class="fd-hl"><div class="fd-hl-num">6</div><div class="fd-hl-label">certifications IA</div></div>
+        <div class="fd-hl"><div class="fd-hl-num">4+</div><div class="fd-hl-label">langues parl&eacute;es avec les clients</div></div>
+      </div>
+      <p class="fd-quote">"Je ne vends pas une formation de plus. Je construis des syst&egrave;mes d'agents qui tournent en production."</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · FAQ anti-objections -->
+<section id="sec-faq">
+  <div class="wrap-glow"></div>
+  <div class="sh">
+    <div class="sl">FAQ</div>
+    <h2 class="st">Vos vraies questions.<br/><em class="serif">Mes r&eacute;ponses directes.</em></h2>
+    <p class="ss">Ce que les dirigeants me demandent tous les jours. R&eacute;ponses sans bullshit, en 3 lignes max.</p>
+  </div>
+  <div class="fq-list">
+    <div class="fq-item">
+      <div class="fq-q" onclick="this.parentElement.classList.toggle('open')">On n'est pas assez gros pour l'IA, si ?<div class="fq-t">+</div></div>
+      <div class="fq-a"><p>Justement. 34&nbsp;% des PME fran&ccedil;aises l'utilisent d&eacute;j&agrave;. Les bo&icirc;tes qui attendent d'&ecirc;tre "grosses" ont d&eacute;j&agrave; perdu 2 ans d'avance. Le ticket d'entr&eacute;e Pulse = un diagnostic offert. Vous ne pouvez pas perdre, vous pouvez juste <strong>apprendre o&ugrave; vous en &ecirc;tes</strong>.</p></div>
+    </div>
+    <div class="fq-item">
+      <div class="fq-q" onclick="this.parentElement.classList.toggle('open')">Mes &eacute;quipes n'ont pas le temps d'apprendre un nouvel outil.<div class="fq-t">+</div></div>
+      <div class="fq-a"><p>C'est exactement pour &ccedil;a qu'on ne fait pas "une formation de plus". On <strong>remplace des t&acirc;ches existantes</strong> par des agents qui les font &agrave; leur place. Vos &eacute;quipes gagnent du temps, elles n'en perdent pas.</p></div>
+    </div>
+    <div class="fq-item">
+      <div class="fq-q" onclick="this.parentElement.classList.toggle('open')">On a d&eacute;j&agrave; des licences ChatGPT, personne ne les utilise.<div class="fq-t">+</div></div>
+      <div class="fq-a"><p>Combien de vos collaborateurs l'ouvrent chaque jour&nbsp;? Si c'est moins de 30&nbsp;%, vous n'avez pas d&eacute;ploy&eacute; l'IA &mdash; vous avez pay&eacute; des licences. On ne refait pas le m&ecirc;me coup. <strong>On architecture.</strong></p></div>
+    </div>
+    <div class="fq-item">
+      <div class="fq-q" onclick="this.parentElement.classList.toggle('open')">Nos donn&eacute;es clients, elles partent o&ugrave; ?<div class="fq-t">+</div></div>
+      <div class="fq-a"><p>On travaille avec Claude (Anthropic) qui <strong>n'entra&icirc;ne pas ses mod&egrave;les sur vos donn&eacute;es</strong>. Conformit&eacute; RGPD assur&eacute;e. H&eacute;bergement et souverainet&eacute; cadr&eacute;s d&egrave;s l'architecture. Je suis certifi&eacute; Anthropic.</p></div>
+    </div>
+    <div class="fq-item">
+      <div class="fq-q" onclick="this.parentElement.classList.toggle('open')">L'AI Act d'ao&ucirc;t 2026, &ccedil;a me concerne ?<div class="fq-t">+</div></div>
+      <div class="fq-a"><p>Oui. Si vos &eacute;quipes utilisent l'IA, vous avez l'<strong>obligation de formation minimale depuis f&eacute;vrier 2025</strong>. Sanctions applicables &agrave; partir du 2 ao&ucirc;t 2026. Le diagnostic Pulse inclut un check de conformit&eacute; AI Act &mdash; c'est non n&eacute;gociable.</p></div>
+    </div>
+    <div class="fq-item">
+      <div class="fq-q" onclick="this.parentElement.classList.toggle('open')">Et si dans 6 mois Claude change tout ?<div class="fq-t">+</div></div>
+      <div class="fq-a"><p>L'offre maintenance mensuelle est faite pour &ccedil;a. Vos agents <strong>&eacute;voluent avec le mod&egrave;le</strong>. Vous n'avez pas un outil fig&eacute; &mdash; vous avez un syst&egrave;me vivant. C'est la diff&eacute;rence entre acheter une licence et louer un architecte.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · CTA FINAL -->
+<section id="sec-cta">
+  <div class="cta-box">
+    <div class="sl" style="margin-bottom:24px">Le diagnostic</div>
+    <h2>30 minutes pour savoir<br/><em class="serif">o&ugrave; vous en &ecirc;tes.</em></h2>
+    <p>Un &eacute;change direct avec moi. Je vous dis &agrave; quel niveau se situe votre organisation, vos <strong>3 cas d'usage prioritaires</strong>, et en combien de temps on peut les mettre en production. Vous repartez avec une cartographie &mdash; m&ecirc;me si on ne travaille pas ensemble.</p>
+    <a href="https://cal.com/mehdi-evreux-0eqb4s/30min" target="_blank" class="cta-btn"><span>R&eacute;server mon diagnostic</span><span class="cta-btn-arrow">→</span></a>
+    <div class="cta-url">cal.com/mehdi-evreux-0eqb4s/30min &middot; R&eacute;ponse sous 24 h &middot; Visio 30 min</div>
+    <div class="cta-trust">
+      <div class="cta-trust-item">Diagnostic offert</div>
+      <div class="cta-trust-item">Sans engagement</div>
+      <div class="cta-trust-item">Sans pitch commercial</div>
+    </div>
+    <div class="cta-promise">Pas de pitch commercial. Juste 30 minutes pour <em>donner l'impulsion</em> &agrave; votre r&eacute;flexion IA. Vous repartez avec votre cartographie 5 niveaux &mdash; m&ecirc;me si on ne travaille pas ensemble.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer><div class="fg">
+  <div><div class="fb"><span class="fb-d"></span>Pulse</div><p class="fd">Architecte IA pour TPE et PME B2B. Conception, d&eacute;ploiement et maintenance d'agents Claude sur-mesure. 15 ans en sales B2B, certifi&eacute; Anthropic, Google AI, HubSpot.</p></div>
+  <div class="fc-col"><h4>Navigation</h4><a href="#sec-miroir">Le miroir</a><a href="#sec-framework">Framework</a><a href="#sec-methode">M&eacute;thode</a><a href="#sec-preuves">Preuves</a><a href="#sec-faq">FAQ</a></div>
+  <div class="fc-col"><h4>M&eacute;thode</h4><a href="#sec-methode">Diagnostic</a><a href="#sec-methode">Architecture</a><a href="#sec-methode">Production</a><a href="#sec-methode">Transmission</a></div>
+  <div class="fc-col"><h4>Contact</h4><a href="mailto:mehdi@pulse-agency.io">mehdi@pulse-agency.io</a><a href="https://linkedin.com/in/" target="_blank">LinkedIn</a><a href="https://cal.com/mehdi-evreux-0eqb4s/30min" target="_blank">Diagnostic offert</a></div>
+</div>
+<div class="fbot"><span>&copy; 2026 Pulse</span><div style="display:flex;gap:20px"><a href="#">Mentions l&eacute;gales</a><a href="#">Confidentialit&eacute;</a></div></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script>
+VANTA.NET({el:"#vantaBg",mouseControls:true,touchControls:true,gyroControls:false,minHeight:200,minWidth:200,scale:1.0,scaleMobile:1.0,color:0x3D2A5C,backgroundColor:0x0A0A0F,points:12,maxDistance:28,spacing:14,showDots:true});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// Scroll + Nav
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',scrollY>50);const h=document.documentElement.scrollHeight-innerHeight;document.getElementById('sp').style.width=(scrollY/h*100)+'%'});
+
+gsap.registerPlugin(ScrollTrigger);
+
+// Hero animations
+gsap.to('#hl',{opacity:1,y:0,duration:.8,delay:.3,ease:'power3.out'});
+gsap.to('#hh',{opacity:1,filter:'blur(0px)',y:0,duration:1.2,delay:.5,ease:'power3.out'});
+gsap.to('#hs',{opacity:1,y:0,duration:.8,delay:1,ease:'power3.out'});
+gsap.to('#hc',{opacity:1,y:0,duration:.8,delay:1.2,ease:'power3.out'});
+gsap.to('#hbg',{opacity:1,y:0,duration:.8,delay:1.4,ease:'power3.out'});
+['#f1','#f2','#f3','#f4'].forEach((e,i)=>{gsap.to(e,{opacity:1,duration:1,delay:1.8+i*.2,ease:'power3.out'});gsap.to(e,{y:`${-8+i*3}`,duration:3+i*.5,repeat:-1,yoyo:true,ease:'sine.inOut',delay:2.5+i*.3})});
+
+// Miroir — counter animation
+gsap.utils.toArray('.miroir-stat-num').forEach(el=>{
+  const target=parseInt(el.dataset.target);
+  ScrollTrigger.create({trigger:el,start:'top 80%',once:true,onEnter:()=>{
+    gsap.to({v:0},{v:target,duration:1.8,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(this.targets()[0].v)+'%'}});
+  }});
+});
+
+// Framework 5 niveaux — scroll reveal
+gsap.utils.toArray('.fw-lvl').forEach((el,i)=>{
+  ScrollTrigger.create({trigger:'.fw-levels',start:'top 75%',once:true,onEnter:()=>{
+    setTimeout(()=>el.classList.add('revealed'),i*200);
+  }});
+});
+ScrollTrigger.create({trigger:'.fw-progress',start:'top 85%',once:true,onEnter:()=>{
+  document.getElementById('fw-fill').style.width='100%';
+}});
+
+// Section reveals
+gsap.utils.toArray('.sh,.miroir-title,.dg-content').forEach(h=>{
+  gsap.fromTo(h,{opacity:0,y:24},{opacity:1,y:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 85%'}})
+});
+gsap.utils.toArray('.mt-step').forEach((el,i)=>{
+  gsap.fromTo(el,{opacity:0,y:30},{opacity:1,y:0,duration:.7,delay:i*.1,ease:'power3.out',scrollTrigger:{trigger:'.mt-steps',start:'top 80%'}})
+});
+gsap.utils.toArray('.pr-card').forEach((el,i)=>{
+  gsap.fromTo(el,{opacity:0,y:30},{opacity:1,y:0,duration:.7,delay:i*.12,ease:'power3.out',scrollTrigger:{trigger:'.pr-grid',start:'top 80%'}})
+});
+gsap.utils.toArray('.dg-col,.dg-arrow').forEach((el,i)=>{
+  gsap.fromTo(el,{opacity:0,y:20},{opacity:1,y:0,duration:.7,delay:i*.15,ease:'power3.out',scrollTrigger:{trigger:'.dg-compare',start:'top 82%'}})
+});
+gsap.utils.toArray('.fq-item').forEach((f,i)=>{
+  gsap.fromTo(f,{opacity:0,x:-16},{opacity:1,x:0,duration:.5,delay:i*.08,ease:'power3.out',scrollTrigger:{trigger:f,start:'top 88%'}})
+});
+
+// Ticker
+const ti=['Claude','Anthropic','Claude Code','n8n','Make','Zapier','Airtable','Notion','HubSpot','Salesforce','Gmail','Brevo','LinkedIn','Stripe','Qonto','Cal.com','Canva','Gamma','GitHub','Google Cloud'];
+document.getElementById('ticker').innerHTML=[...ti,...ti].map(t=>`<div class="tick-i"><span class="tick-s"></span>${t}</div>`).join('');
+
+// Méthode timeline — animated workflow validation
+(function(){
+  const tl=document.getElementById('mtTimeline');
+  if(!tl)return;
+  const cells=[...tl.querySelectorAll('.mt-tl-cell')];
+  const dots=cells.map(c=>c.querySelector('.mt-tl-dot'));
+  const line=document.getElementById('mtTlLine');
+  const progress=document.getElementById('mtTlProgress');
+  const pulse=document.getElementById('mtTlPulse');
+  const cards=[...document.querySelectorAll('.mt-steps .mt-step')];
+  let xs=[],xStart=0,xEnd=0;
+  function layout(){
+    const trect=tl.getBoundingClientRect();
+    xs=dots.map(d=>{const r=d.getBoundingClientRect();return r.left+r.width/2-trect.left;});
+    xStart=xs[0];xEnd=xs[xs.length-1];
+    line.style.left=xStart+'px';
+    line.style.width=(xEnd-xStart)+'px';
+    progress.style.left=xStart+'px';
+  }
+  layout();
+  window.addEventListener('resize',layout);
+  function resetAll(){
+    dots.forEach(d=>d.classList.remove('done'));
+    cells.forEach(c=>c.classList.remove('done'));
+    cards.forEach(c=>c.classList.remove('lit'));
+    progress.style.width='0px';
+    pulse.style.opacity='0';
+  }
+  function validate(i){
+    dots[i].classList.add('done');
+    cells[i].classList.add('done');
+    cards[i].classList.add('lit');
+  }
+  let running=false;
+  function cycle(){
+    if(!running)return;
+    resetAll();
+    const state={x:xStart};
+    let nextIdx=0;
+    pulse.style.opacity='1';
+    pulse.style.left=xStart+'px';
+    gsap.to(state,{x:xEnd,duration:5.5,ease:'power1.inOut',onUpdate:()=>{
+      pulse.style.left=state.x+'px';
+      progress.style.width=(state.x-xStart)+'px';
+      while(nextIdx<xs.length && state.x>=xs[nextIdx]-3){validate(nextIdx);nextIdx++;}
+    },onComplete:()=>{
+      setTimeout(()=>{if(running)cycle();},2600);
+    }});
+  }
+  ScrollTrigger.create({
+    trigger:'#sec-methode',
+    start:'top 75%',
+    end:'bottom 25%',
+    onEnter:()=>{if(!running){running=true;layout();cycle();}},
+    onEnterBack:()=>{if(!running){running=true;layout();cycle();}},
+    onLeave:()=>{running=false;gsap.killTweensOf(pulse);},
+    onLeaveBack:()=>{running=false;gsap.killTweensOf(pulse);}
+  });
+})();
+</script>
+</body>
+</html>
